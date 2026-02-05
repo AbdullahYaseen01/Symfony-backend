@@ -1,3 +1,11 @@
 index:
     path: /
     controller: App\Controller\IndexController::index
+
+# SPA fallback: serve the React app for all non-API, non-asset paths (e.g. /verify, /dashboard, /login)
+spa_fallback:
+    path: /{path}
+    controller: App\Controller\IndexController::index
+    defaults: { path: '' }
+    requirements:
+        path: '^(?!api|build|_wdt|_profiler).*'

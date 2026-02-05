@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Register{% endblock %}
+
+{% block body %}
+<div style="max-width: 400px; margin: 2rem auto; padding: 1.5rem; border: 1px solid #ddd; border-radius: 8px;">
+    <h1>Register</h1>
+
+    {% for flash in app.flashes('success') %}
+        <div style="color: #0a0; margin-bottom: 1rem;">{{ flash }}</div>
+    {% endfor %}
+    {% for flash in app.flashes('error') %}
+        <div style="color: #c00; margin-bottom: 1rem;">{{ flash }}</div>
+    {% endfor %}
+
+    {{ form_start(registrationForm) }}
+        {{ form_row(registrationForm.email) }}
+        {{ form_row(registrationForm.plainPassword) }}
+
+        <button type="submit" style="padding: 0.5rem 1rem; cursor: pointer; margin-top: 0.5rem;">Register</button>
+    {{ form_end(registrationForm) }}
+
+    <p style="margin-top: 1rem;"><a href="{{ path('app_login') }}">Already have an account? Log in</a></p>
+</div>
+{% endblock %}
